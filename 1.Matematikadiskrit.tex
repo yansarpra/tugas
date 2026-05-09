@@ -1,1 +1,153 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{enumitem}
 
+\begin{document}
+
+\begin{flushleft}
+    \textbf{Nama:} Ahmad Fitrian Al Musyafak \\
+    \textbf{NIM:} 056645704 \\[0.5cm]
+    \textbf{Code link:}  https://raw.githubusercontent.com/yansarpra/tugas/refs/heads/main/1.Matematikadiskrit.tex
+\end{flushleft}
+
+\begin{enumerate}
+    \item Buktikan pernyataan berikut dengan induksi matematika.
+    \begin{enumerate}[label=\alph*.]
+        \item Buktikan $3n < n^2 - 1$ untuk setiap n pada suatu himpunan bagian dari himpunan semua bilangan asli.
+
+        Penyelesaian: \\
+        Melalui observasi manual, $n$ terkecil yang memenuhi kondisi ini adalah $n = 4$ sebab $12 < 15$. Maka, himpunan bagian bilangan asli yang memenuhi adalah untuk $n \geq 4$.
+        \begin{itemize}
+            \item Basis Induksi: Untuk $n = 4$, maka $3 \times 4 < 4^2 - 1 \implies 12 < 15$. Pernyataan ini Benar.
+            \item Langkah Induksi: Asumsikan pernyataan benar untuk $n = k \geq 4$, yaitu $3k < k^2 - 1$. Akan dibuktikan bahwa pernyataan tersebut juga benar untuk $n = k + 1$, yaitu $3(k+1) < (k+1)^2 - 1$.
+            $$(k+1)^2 - 1 = k^2 + 2k + 1 - 1 = k^2 + 2k$$
+            Dari asumsi induksi, kita tahu bahwa $k^2 > 3k + 1$, sehingga kita bisa mensubstitusinya:
+            $$k^2 + 2k > 3k + 1 + 2k = 5k + 1$$
+            Karena $k \geq 4$, maka kita dapat memecah $5k + 1$:
+            $$5k + 1 = 3k + 2k + 1 \geq 3k + 2 \times 4 + 1 = 3k + 9$$
+            Di sisi lain, ruas kiri yang mau kita buktikan adalah $3(k+1) = 3k + 3$. \\
+            Jelas bahwa $3k + 9 > 3k + 3$, sehingga terbukti bahwa $(k+1)^2 - 1 > 3(k+1)$.
+        \end{itemize}
+
+        \item Buktikan setiap bilangan asli $n > 1$ dapat dinyatakan sebagai hasil kali dua atau lebih bilangan prima.
+
+        Penyelesaian: \\
+        \textit{Catatan: Mengacu pada Teorema Fundamental Aritmatika, bilangan prima berdiri sendiri atau dihitung sebagai hasil kali dengan dirinya sendiri atau 1 faktor prima.} Kita gunakan Induksi Matematika Kuat.
+        \begin{itemize}
+            \item Basis Induksi: Untuk $n = 2$. Karena $2$ adalah bilangan prima, maka ia memenuhi definisi faktorisasi prima secara trivial. Benar.
+            \item Langkah Induksi: Asumsikan pernyataan benar untuk semua bilangan asli mulai dari $2 \leq k \leq m$. Artinya, semua bilangan hingga $m$ dapat difaktorkan menjadi bilangan prima. Akan dibuktikan bahwa ini juga berlaku untuk bilangan selanjutnya yaitu $n = m + 1$. \\
+            Terdapat 2 kemungkinan untuk bilangan $m + 1$:
+            \begin{enumerate}
+                \item Jika $m+1$ adalah \textit{bilangan prima}, maka pernyataan langsung terbukti dan berlaku seperti kasus basis.
+                \item Jika $m+1$ adalah \textit{bilangan komposit}, maka ia memiliki faktor selain $1$ dan dirinya sendiri, sehingga $m+1 = a \times b$, di mana $2 \leq a \leq m$ dan $2 \leq b \leq m$.
+                \item Berdasarkan asumsi induksi kuat kita, karena $a$ dan $b$ lebih kecil atau sama dengan $m$, maka keduanya pasti merupakan hasil kali dari bilangan prima.
+                \item Akibatnya, perkalian dari $a \times b$ atau $m+1$ juga sudah pasti merupakan gabungan hasil kali dari bilangan prima. Terbukti.
+            \end{enumerate}
+        \end{itemize}
+    \end{enumerate}
+
+    \item Kombinatorial dan Permutasi
+    \begin{enumerate}[label=\alph*.]
+        \item Berapa banyak kemungkinan mahasiswa meregistrasi 3 mata kuliah berbeda dari semester 1, 2, dan 3 dengan masing-masing ada 5 MK?
+
+        Penyelesaian: \\
+        Berdasarkan narasi, mahasiswa meregistrasi satu mata kuliah dari masing-masing daftar di tiap semester, yaitu 1 MK dari Semester 1, 1 MK dari Semester 2, dan 1 MK dari Semester 3.
+        \begin{itemize}
+            \item Pilihan di Semester 1 = 5 cara.
+            \item Pilihan di Semester 2 = 5 cara.
+            \item Pilihan di Semester 3 = 5 cara.
+        \end{itemize}
+        Banyak kemungkinannya adalah hasil kali dari semua pilihan karena diambil bersinggungan secara independen:
+        $$5 \times 5 \times 5 = 125 \text{ kemungkinan.}$$
+
+        \item Berapa banyak angka bilangan genap antara 1000 dan 9999 yang semua angkanya berbeda?
+
+        Penyelesaian: \\
+        Syarat: Terdiri dari 4 digit, genap yaitu berakhir angka 0, 2, 4, 6, atau 8, semua digit berbeda, dan digit ribuan tidak boleh 0. Kita selesaikan dengan membagi dua kasus pada angka Satuan karena 0 tidak boleh di depan:
+        
+        Kasus 1: Satuan bernilai 0
+        \begin{itemize}
+            \item Satuan: 1 cara yaitu hanya angka 0.
+            \item Ribuan: 9 cara yaitu angka 1 sampai 9.
+            \item Ratusan: 8 cara yaitu tersisa 8 angka.
+            \item Puluhan: 7 cara yaitu tersisa 7 angka.
+        \end{itemize}
+        Banyak cara = $1 \times 9 \times 8 \times 7 = 504$ cara.
+
+        Kasus 2: Satuan bernilai 2, 4, 6, atau 8
+        \begin{itemize}
+            \item Satuan: 4 cara yaitu angka 2, 4, 6, 8.
+            \item Ribuan: 8 cara yaitu angka 1 sampai 9 kecuali angka yang sudah dipakai di posisi satuan.
+            \item Ratusan: 8 cara yaitu angka 0 sampai 9 kecuali satuan dan ribuan.
+            \item Puluhan: 7 cara yaitu tersisa 7 angka.
+        \end{itemize}
+        Banyak cara = $4 \times 8 \times 8 \times 7 = 1792$ cara. \\
+        Total keseluruhan = $504 + 1792 = 2296 \text{ bilangan.}$
+    \end{enumerate}
+
+    \item Struktur Bit, Probabilitas, dan Pigeonhole
+    \begin{enumerate}[label=\alph*.]
+        \item Berapa banyak jumlah byte yang dimulai dengan angka "11" dan diakhiri dengan angka "11"?
+
+        Penyelesaian: \\
+        Satu \textit{byte} terdiri dari 8 \textit{bit}. Jika harus dimulai dan diakhiri dengan "11", maka formatnya:
+        $$1 \ 1 \ \_ \ \_ \ \_ \ \_ \ 1 \ 1$$
+        Terdapat 4 posisi \textit{bit} di tengah yang belum terisi. Masing-masing dapat diisi dengan 2 kemungkinan, yaitu $0$ atau $1$.
+        Total kemungkinan = $2 \times 2 \times 2 \times 2 = 2^4 = 16 \text{ byte.}$
+
+        \item Di kota Latin, telepon 5 angka diawali 4. Jika digit ke-3 adalah 3 dan digit terakhir 5, berapa banyak pilihan?
+
+        Penyelesaian: \\
+        Format susunan angkanya menjadi:
+        $$4 \ \_ \ 3 \ \_ \ 5$$
+        Terdapat dua \textit{slot} kosong yaitu digit ke-2 dan ke-4. Masing-masing digit dapat diisi dengan angka bebas dari $0$ hingga $9$ sehingga ada 10 pilihan. \\
+        Total kemungkinan kombinasi = $10 \times 10 = 100 \text{ nomor telepon yang dapat dipilih.}$
+
+        \item Berapa paling sedikit jumlah bola yang diambil dari bola merah, putih, dan hitam agar 3 pasang bola berwarna sama terambil?
+
+        Penyelesaian: \\
+        Satu pasang bola harus berasal dari warna yang sama yaitu 2 bola sejodoh. Kita gunakan Prinsip Sangkar Burung atau Pigeonhole Principle untuk mencari kasus paling tidak beruntung atau paling sial agar kita baru mendapatkan 2 pasang. \\
+        Untuk memaksimalkan pengambilan tanpa menyentuh pasangan ketiga, yakni baru terkumpul total 2 pasang dari segala kombinasi yang mungkin, distribusinya adalah:
+        \begin{itemize}
+            \item Mendapatkan 5 bola merah yang membentuk 2 pasang dan sisa 1, 1 bola putih dengan 0 pasang, 1 bola hitam dengan 0 pasang. Total 7 bola diambil, tapi baru ada 2 pasang.
+            \item Atau mendapat 3 bola merah dengan 1 pasang, 3 bola putih dengan 1 pasang, 1 bola hitam dengan 0 pasang. Total 7 bola diambil, tapi baru ada 2 pasang.
+        \end{itemize}
+        Jika kita baru mengambil 7 bola, kemungkinan kasus terburuk kita baru memegang 2 pasang. Oleh karena itu, kita harus mengambil 1 bola lagi untuk memaksakan terwujudnya pasang yang ketiga di skenario terburuk manapun. \\
+        Jadi, paling sedikit kita harus mengambil 8 bola.
+    \end{enumerate}
+
+    \item Susunan Posisi dan Teorema Multinomial
+    \begin{enumerate}[label=\alph*.]
+        \item Berapa banyak cara duduk pada sebaris 7 kursi yang terdiri dari 3 Sumatera, 2 Jawa, 2 Kalimantan dan mengelompok sesuai asal pulau?
+
+        Penyelesaian: \\
+        Langkah penyusunan:
+        \begin{itemize}
+            \item Menyusun urutan antar kelompok pulau = ada 3 kelompok, sehingga $3! = 6$ cara.
+            \item Menyusun urutan internal kelompok Sumatera sebanyak 3 orang = $3! = 6$ cara.
+            \item Menyusun urutan internal kelompok Jawa sebanyak 2 orang = $2! = 2$ cara.
+            \item Menyusun urutan internal kelompok Kalimantan sebanyak 2 orang = $2! = 2$ cara.
+        \end{itemize}
+        Total kemungkinan cara duduk = $6 \times 6 \times 2 \times 2 = 144 \text{ cara.}$
+
+        \item Tentukan koefisien $a^2bc^3$ dari $(2a - 3b - c)^6$.
+
+        Penyelesaian: \\
+        Berdasarkan Teorema Multinomial, bentuk ekspansinya adalah:
+        $$\frac{n!}{n_1! n_2! n_3!} x^{n_1} y^{n_2} z^{n_3}$$
+        Kita mencari suku untuk variabel $a^2 b^1 c^3$. Kita substitusi nilai: \\
+        $n=6$, \quad $n_1=2$, \quad $n_2=1$, \quad $n_3=3$, \\
+        $x=2a$, \quad $y=-3b$, \quad $z=-c$. \\
+        
+        Suku yang bersesuaian adalah:
+        $$\frac{6!}{2! 1! 3!} (2a)^2 (-3b)^1 (-c)^3 = \frac{720}{2 \times 1 \times 6} (4a^2) (-3b) (-c^3)$$
+        $$= 60 \times -12a^2b \times -c^3 = 60 \times 12 a^2 b c^3 = 720 a^2 b c^3$$
+        Jadi, koefisien dari $a^2bc^3$ adalah 720.
+    \end{enumerate}
+
+\end{enumerate}
+
+\end{document}
